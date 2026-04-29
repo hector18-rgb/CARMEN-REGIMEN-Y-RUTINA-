@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Nutricional | Carmen Martínez Quintana</title>
+
+  <style>
+    :root {
+      --verde-profundo: #1f6f5b;
+      --verde-claro: #dff4e8;
+      --menta: #b9ead5;
+      --coral: #e96f55;
+      --azul: #2d7f9f;
+      --crema: #fff8ec;
+      --texto: #263238;
+      --gris: #64748b;
+      --blanco: #ffffff;
+      --sombra: 0 18px 40px rgba(31, 111, 91, 0.16);
+      --radio: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at top left, rgba(185, 234, 213, .8), transparent 35%),
+        radial-gradient(circle at top right, rgba(233, 111, 85, .18), transparent 30%),
+        linear-gradient(180deg, #f7fff9 0%, #fff8ec 100%);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 40px;
+      align-items: center;
+      padding: 60px 8%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: rgba(31, 111, 91, .08);
+      right: -170px;
+      top: -120px;
+      z-index: 0;
+    }
+
+    .hero-content,
+    .hero-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: var(--verde-claro);
+      color: var(--verde-profundo);
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      font-size: .95rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 5.2rem);
+      line-height: .98;
+      color: var(--verde-profundo);
+      margin-bottom: 24px;
+      letter-spacing: -2px;
+    }
+
+    .hero-content p {
+      max-width: 720px;
+      color: var(--gris);
+      font-size: 1.12rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: var(--verde-profundo);
+      color: white;
+      box-shadow: var(--sombra);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--verde-profundo);
+      border: 2px solid rgba(31, 111, 91, .18);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(31,111,91,.12);
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: var(--sombra);
+    }
+
+    .patient-photo {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(31,111,91,.82), rgba(45,127,159,.78)),
+        url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: end;
+      padding: 24px;
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .patient-photo h2 {
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      background: var(--crema);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid rgba(31,111,91,.1);
+    }
+
+    .stat small {
+      display: block;
+      color: var(--gris);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat strong {
+      color: var(--verde-profundo);
+      font-size: 1.6rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(31,111,91,.12);
+      padding: 12px 8%;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--verde-profundo);
+      background: var(--verde-claro);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    nav a:hover {
+      background: var(--verde-profundo);
+      color: white;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .section-title span {
+      width: 12px;
+      height: 46px;
+      background: var(--coral);
+      border-radius: 999px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--verde-profundo);
+      line-height: 1.1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(31,111,91,.12);
+      border-radius: var(--radio);
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(31,111,91,.09);
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra);
+    }
+
+    .card h3 {
+      color: var(--verde-profundo);
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--gris);
+    }
+
+    .warning {
+      background: linear-gradient(135deg, #fff3cd, #fff8e5);
+      border: 1px solid #f5cf6a;
+      border-radius: var(--radio);
+      padding: 26px;
+      box-shadow: 0 15px 35px rgba(245,207,106,.2);
+    }
+
+    .warning h3 {
+      color: #9a6516;
+      margin-bottom: 10px;
+    }
+
+    .macro-card {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .macro-card::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 8px;
+      top: 0;
+      left: 0;
+      background: var(--verde-profundo);
+    }
+
+    .macro-card:nth-child(2)::before {
+      background: var(--azul);
+    }
+
+    .macro-card:nth-child(3)::before {
+      background: var(--coral);
+    }
+
+    .macro-card .number {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--verde-profundo);
+      margin: 10px 0;
+    }
+
+    .progress-wrap {
+      background: #e8f4ee;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--verde-profundo), var(--menta));
+      border-radius: 999px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      border: none;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: white;
+      color: var(--verde-profundo);
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(31,111,91,.08);
+      transition: .2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--verde-profundo);
+      color: white;
+    }
+
+    .day-panel {
+      display: none;
+      animation: fade .35s ease;
+    }
+
+    .day-panel.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(31,111,91,.08);
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      background: white;
+    }
+
+    thead {
+      background: var(--verde-profundo);
+      color: white;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31,111,91,.08);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f2fbf6;
+    }
+
+    tbody tr:hover {
+      background: #e7f7ef;
+    }
+
+    .kcal {
+      color: var(--azul);
+      font-weight: 900;
+    }
+
+    .total-day {
+      margin-top: 18px;
+      display: inline-block;
+      background: var(--verde-claro);
+      color: var(--verde-profundo);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .routine-card {
+      border-left: 8px solid var(--coral);
+    }
+
+    .routine-card h3 {
+      color: var(--coral);
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .check-list li {
+      padding-left: 32px;
+      position: relative;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--verde-claro);
+      color: var(--verde-profundo);
+      border-radius: 50%;
+      text-align: center;
+      font-weight: 900;
+      line-height: 22px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timeline-item strong {
+      background: var(--verde-profundo);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .timeline-item div {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(31,111,91,.08);
+      border: 1px solid rgba(31,111,91,.1);
+    }
+
+    .shopping-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    footer {
+      padding: 40px 8%;
+      background: var(--verde-profundo);
+      color: white;
+      text-align: center;
+    }
+
+    footer p {
+      opacity: .9;
+      max-width: 780px;
+      margin: 8px auto;
+    }
+
+    .floating-summary {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--coral);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 15px 35px rgba(233,111,85,.35);
+      z-index: 60;
+    }
+
+    @media (max-width: 980px) {
+      header,
+      .grid-3,
+      .grid-2,
+      .shopping-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding-top: 40px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 5%;
+      }
+
+      nav {
+        padding: 10px 5%;
+      }
+
+      header {
+        padding: 45px 5%;
+      }
+
+      .hero-card {
+        padding: 22px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .floating-summary {
+        left: 18px;
+        right: 18px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="inicio">
+    <div class="hero-content">
+      <div class="badge">🥗 Plan nutricional personalizado | Mayo 2026</div>
+      <h1>Plan integral para Carmen</h1>
+      <p>
+        Régimen alimenticio y rutina de entrenamiento en casa diseñados para una reducción de peso progresiva,
+        segura y sostenible. El enfoque principal es mejorar hábitos, energía, sueño, digestión, movilidad y composición corporal.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">Ver menú semanal</a>
+        <a href="#rutina" class="btn btn-secondary">Ver rutina</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="patient-photo">
+        <h2>María del Carmen<br>Martínez Quintana</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <small>Edad</small>
+          <strong>39</strong>
+        </div>
+        <div class="stat">
+          <small>Estatura</small>
+          <strong>1.65 m</strong>
+        </div>
+        <div class="stat">
+          <small>Peso actual</small>
+          <strong>85 kg</strong>
+        </div>
+        <div class="stat">
+          <small>Meta</small>
+          <strong>68 kg</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#resumen">Resumen</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#macros">Macros</a>
+    <a href="#menu">Menú</a>
+    <a href="#snacks">Snacks</a>
+    <a href="#estrategias">Estrategias</a>
+    <a href="#rutina">Rutina</a>
+    <a href="#compras">Compras</a>
+  </nav>
+
+  <main>
+
+    <section id="resumen">
+      <div class="section-title">
+        <span></span>
+        <h2>Resumen del caso</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Contexto personal</h3>
+          <p>
+            Carmen trabaja como policía en turnos extendidos de hasta 18 horas. Su actividad laboral es mayormente
+            sedentaria, lo que hace necesario un plan práctico, transportable y fácil de cumplir durante jornadas largas.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Situación actual</h3>
+          <p>
+            Actualmente presenta alimentación desordenada, pocas comidas al día, sueño deficiente, estrés elevado y
+            molestias en rodilla, cuello, cadera y coxis. Por eso el plan prioriza estructura, bajo impacto y adherencia.
+          </p>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="warning">
+        <h3>⚠️ Advertencia clínica importante</h3>
+        <p>
+          Carmen reporta molestia en el pecho al realizar esfuerzo físico. Se recomienda valoración médica o cardiológica
+          antes de iniciar la rutina de entrenamiento. La rutina propuesta es de bajo impacto, pero no sustituye la evaluación profesional.
+        </p>
+      </div>
+    </section>
+
+    <section id="objetivo">
+      <div class="section-title">
+        <span></span>
+        <h2>Objetivo principal</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Meta de peso</h3>
+          <p>Reducir de <strong>85 kg a 68 kg</strong> en un periodo aproximado de 6 meses.</p>
+          <div class="progress-wrap">
+            <div class="progress" style="width: 20%;"></div>
+          </div>
+          <p style="margin-top:10px;">Avance visual inicial del proceso.</p>
+        </div>
+
+        <div class="card">
+          <h3>IMC actual</h3>
+          <p>IMC aproximado: <strong>31.2 kg/m²</strong>, correspondiente a obesidad grado I.</p>
+          <p>El objetivo es llegar a un IMC cercano a <strong>24.9 kg/m²</strong>.</p>
+        </div>
+
+        <div class="card">
+          <h3>Enfoque del plan</h3>
+          <p>
+            Déficit calórico moderado, alimentos accesibles, comidas prácticas para el turno, cena ligera,
+            control de ansiedad y ejercicio progresivo sin impacto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="macros">
+      <div class="section-title">
+        <span></span>
+        <h2>Calorías y macronutrientes</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card macro-card">
+          <h3>Proteína</h3>
+          <div class="number">100 g</div>
+          <p>30% del total diario</p>
+          <p>Ayuda a preservar masa muscular durante el déficit.</p>
+        </div>
+
+        <div class="card macro-card">
+          <h3>Carbohidratos</h3>
+          <div class="number">133 g</div>
+          <p>40% del total diario</p>
+          <p>Fuente de energía para el turno laboral y la rutina.</p>
+        </div>
+
+        <div class="card macro-card">
+          <h3>Grasas saludables</h3>
+          <div class="number">44 g</div>
+          <p>30% del total diario</p>
+          <p>Apoyo hormonal, saciedad y salud metabólica.</p>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="card">
+        <h3>Distribución diaria sugerida</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Horario</th>
+                <th>Tiempo de comida</th>
+                <th>Calorías</th>
+                <th>Proteína</th>
+                <th>Carbohidratos</th>
+                <th>Grasas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>8:00 am</td>
+                <td>Desayuno</td>
+                <td class="kcal">350 kcal</td>
+                <td>25 g</td>
+                <td>40 g</td>
+                <td>12 g</td>
+              </tr>
+              <tr>
+                <td>11:00 am</td>
+                <td>Colación</td>
+                <td class="kcal">150 kcal</td>
+                <td>10 g</td>
+                <td>15 g</td>
+                <td>5 g</td>
+              </tr>
+              <tr>
+                <td>2:00 pm</td>
+                <td>Comida principal</td>
+                <td class="kcal">480 kcal</td>
+                <td>35 g</td>
+                <td>55 g</td>
+                <td>15 g</td>
+              </tr>
+              <tr>
+                <td>5:00 pm</td>
+                <td>Merienda</td>
+                <td class="kcal">180 kcal</td>
+                <td>15 g</td>
+                <td>15 g</td>
+                <td>5 g</td>
+              </tr>
+              <tr>
+                <td>8:00 pm</td>
+                <td>Cena</td>
+                <td class="kcal">170 kcal</td>
+                <td>15 g</td>
+                <td>8 g</td>
+                <td>7 g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-title">
+        <span></span>
+        <h2>Menú semanal</h2>
+      </div>
+
+      <p style="margin-bottom:24px; color:var(--gris); max-width:900px;">
+        Plan basado en 5 tiempos de comida al día. Sin lácteos, sin carnes rojas y sin cerdo.
+        Pensado para jornadas largas, comidas transportables y preparación sencilla.
+      </p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showDay('lunes', this)">Lunes</button>
+        <button class="tab-btn" onclick="showDay('martes', this)">Martes</button>
+        <button class="tab-btn" onclick="showDay('miercoles', this)">Miércoles</button>
+        <button class="tab-btn" onclick="showDay('jueves', this)">Jueves</button>
+        <button class="tab-btn" onclick="showDay('viernes', this)">Viernes</button>
+        <button class="tab-btn" onclick="showDay('sabado', this)">Sábado</button>
+        <button class="tab-btn" onclick="showDay('domingo', this)">Domingo</button>
+      </div>
+
+      <div id="lunes" class="day-panel active">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Horario</th><th>Comida</th><th>Porción</th><th>Calorías</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8:00 am</td><td>Avena con fruta y semillas</td><td>½ taza avena + 1 plátano + 1 cdita chía</td><td class="kcal">310 kcal</td><td>Sin azúcar</td></tr>
+              <tr><td>11:00 am</td><td>Huevo cocido + pepino</td><td>1 huevo + ½ pepino + chile y limón</td><td class="kcal">120 kcal</td><td>Proteína práctica</td></tr>
+              <tr><td>2:00 pm</td><td>Pechuga de pollo + arroz integral + ensalada</td><td>120 g pollo + ½ taza arroz + 1 plato ensalada</td><td class="kcal">480 kcal</td><td>Comida fuerte</td></tr>
+              <tr><td>5:00 pm</td><td>Guayabas + cacahuates</td><td>3 guayabas + 20 g cacahuates naturales</td><td class="kcal">160 kcal</td><td>Antojo sano</td></tr>
+              <tr><td>8:00 pm</td><td>Sopa de verduras + tortilla de maíz</td><td>1 plato sopa + 1 tortilla</td><td class="kcal">170 kcal</td><td>Cena ligera</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-day">Total aproximado: 1240 kcal</div>
+      </div>
+
+      <div id="martes" class="day-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Horario</th><th>Comida</th><th>Porción</th><th>Calorías</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8:00 am</td><td>Huevos revueltos con nopales + tortilla</td><td>2 huevos + ½ taza nopales + 1 tortilla</td><td class="kcal">320 kcal</td><td>Fibra alta</td></tr>
+              <tr><td>11:00 am</td><td>Manzana + almendras</td><td>1 manzana + 10 almendras</td><td class="kcal">140 kcal</td><td>Índice glucémico bajo</td></tr>
+              <tr><td>2:00 pm</td><td>Atún en agua con arroz y verduras</td><td>120 g atún + ½ taza arroz + brócoli</td><td class="kcal">450 kcal</td><td>Omega-3</td></tr>
+              <tr><td>5:00 pm</td><td>Jícama con chile y limón</td><td>1 taza jícama + chile piquín</td><td class="kcal">90 kcal</td><td>Hidratante</td></tr>
+              <tr><td>8:00 pm</td><td>Quesadillas de pollo sin queso</td><td>2 tortillas + 80 g pollo + verduras</td><td class="kcal">310 kcal</td><td>Sin lácteos</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-day">Total aproximado: 1310 kcal</div>
+      </div>
+
+      <div id="miercoles" class="day-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Horario</th><th>Comida</th><th>Porción</th><th>Calorías</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8:00 am</td><td>Licuado proteico con plátano, avena y leche de almendra</td><td>1 plátano + ¼ taza avena + 1 taza leche almendra</td><td class="kcal">280 kcal</td><td>Rápido para turno</td></tr>
+              <tr><td>11:00 am</td><td>Zanahoria + hummus casero</td><td>½ taza zanahorias + 2 cdas hummus</td><td class="kcal">120 kcal</td><td>Anti-inflamatorio</td></tr>
+              <tr><td>2:00 pm</td><td>Pollo deshebrado en salsa verde + frijoles + tostadas</td><td>100 g pollo + ½ taza frijoles + 2 tostadas</td><td class="kcal">490 kcal</td><td>Tradicional sano</td></tr>
+              <tr><td>5:00 pm</td><td>Papaya con limón</td><td>1 taza papaya + jugo de limón</td><td class="kcal">70 kcal</td><td>Digestiva</td></tr>
+              <tr><td>8:00 pm</td><td>Sopa de lentejas</td><td>1 taza lentejas cocidas + epazote</td><td class="kcal">230 kcal</td><td>Proteína vegetal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-day">Total aproximado: 1190 kcal</div>
+      </div>
+
+      <div id="jueves" class="day-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Horario</th><th>Comida</th><th>Porción</th><th>Calorías</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8:00 am</td><td>Chilaquiles verdes con pollo sin crema ni queso</td><td>6 totopos + 80 g pollo + salsa verde + cebolla</td><td class="kcal">350 kcal</td><td>Sabor sin culpa</td></tr>
+              <tr><td>11:00 am</td><td>Gelatina natural con frutas</td><td>1 gelatina sin azúcar + fresas</td><td class="kcal">80 kcal</td><td>Antojo dulce sano</td></tr>
+              <tr><td>2:00 pm</td><td>Filete de pescado al horno + camote + verduras</td><td>130 g pescado + ½ taza camote + ensalada</td><td class="kcal">460 kcal</td><td>Rico en proteína</td></tr>
+              <tr><td>5:00 pm</td><td>Elote cocido con chile</td><td>½ elote + chile piquín + limón</td><td class="kcal">130 kcal</td><td>Carbohidrato natural</td></tr>
+              <tr><td>8:00 pm</td><td>Claras de huevo con espinacas</td><td>3 claras + 1 taza espinacas + ajo</td><td class="kcal">120 kcal</td><td>Muy ligera</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-day">Total aproximado: 1140 kcal</div>
+      </div>
+
+      <div id="viernes" class="day-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Horario</th><th>Comida</th><th>Porción</th><th>Calorías</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8:00 am</td><td>Tostadas de frijol + aguacate + jitomate</td><td>2 tostadas horneadas + ½ taza frijol + ¼ aguacate</td><td class="kcal">310 kcal</td><td>Sin freír</td></tr>
+              <tr><td>11:00 am</td><td>Pepino con chamoy light</td><td>1 taza pepino + 1 cda chamoy</td><td class="kcal">70 kcal</td><td>Hidratante</td></tr>
+              <tr><td>2:00 pm</td><td>Arrachera de pollo + nopales + tortillas</td><td>120 g pollo + 1 taza nopales + 2 tortillas</td><td class="kcal">470 kcal</td><td>Especial viernes</td></tr>
+              <tr><td>5:00 pm</td><td>Cacahuates + fruta de temporada</td><td>20 g cacahuates + 1 taza sandía</td><td class="kcal">160 kcal</td><td>Balanceada</td></tr>
+              <tr><td>8:00 pm</td><td>Caldo de pollo desgrasado + verduras</td><td>1 plato caldo + verduras + 1 tortilla</td><td class="kcal">200 kcal</td><td>Reconfortante</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-day">Total aproximado: 1210 kcal</div>
+      </div>
+
+      <div id="sabado" class="day-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Horario</th><th>Comida</th><th>Porción</th><th>Calorías</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>9:00 am</td><td>Hotcakes de avena con miel y fruta</td><td>3 hotcakes avena + 1 cda miel + fresas</td><td class="kcal">380 kcal</td><td>Descanso sabroso</td></tr>
+              <tr><td>12:00 pm</td><td>Licuado verde</td><td>Espinaca + ½ taza piña + pepino + agua</td><td class="kcal">90 kcal</td><td>Depurativo</td></tr>
+              <tr><td>3:00 pm</td><td>Pozole verde de pollo sin crema</td><td>2 tazas pozole + orégano + lechuga + rábano</td><td class="kcal">420 kcal</td><td>Tradicional light</td></tr>
+              <tr><td>6:00 pm</td><td>Elote sin mayonesa</td><td>1 elote + chile piquín + limón</td><td class="kcal">130 kcal</td><td>Antojo sano</td></tr>
+              <tr><td>8:30 pm</td><td>Ensalada de pollo con aguacate</td><td>80 g pollo + lechuga + jitomate + ¼ aguacate</td><td class="kcal">250 kcal</td><td>Fresca</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-day">Total aproximado: 1270 kcal</div>
+      </div>
+
+      <div id="domingo" class="day-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Horario</th><th>Comida</th><th>Porción</th><th>Calorías</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>9:00 am</td><td>Huevos a la mexicana + frijoles + tortilla</td><td>2 huevos + ½ taza frijoles + 1 tortilla + verduras</td><td class="kcal">390 kcal</td><td>Con familia</td></tr>
+              <tr><td>12:00 pm</td><td>Fruta mixta con tajín</td><td>1 taza melón, sandía y jícama</td><td class="kcal">100 kcal</td><td>Vitaminas</td></tr>
+              <tr><td>3:00 pm</td><td>Arroz rojo con pollo y chayote</td><td>½ taza arroz + 100 g pollo + 1 chayote</td><td class="kcal">430 kcal</td><td>Hogareño</td></tr>
+              <tr><td>6:00 pm</td><td>Pan tostado con aguacate</td><td>1 pan tostado integral + ¼ aguacate</td><td class="kcal">160 kcal</td><td>Sencilla</td></tr>
+              <tr><td>8:30 pm</td><td>Sopa de verduras sin pasta</td><td>1 plato sopa + calabaza + zanahoria + ejotes</td><td class="kcal">150 kcal</td><td>Digestiva</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-day">Total aproximado: 1230 kcal</div>
+      </div>
+    </section>
+
+    <section id="snacks">
+      <div class="section-title">
+        <span></span>
+        <h2>Snacks opcionales</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><h3>🍌 Plátano + cacahuates</h3><p>1 plátano + 15 g cacahuates naturales.</p><strong>160 kcal</strong></div>
+        <div class="card"><h3>🥒 Pepino preparado</h3><p>1 pepino mediano con chile piquín y limón.</p><strong>30 kcal</strong></div>
+        <div class="card"><h3>🥜 Almendras</h3><p>15 almendras aproximadamente.</p><strong>120 kcal</strong></div>
+        <div class="card"><h3>🍎 Manzana con canela</h3><p>1 manzana con una pizca de canela.</p><strong>80 kcal</strong></div>
+        <div class="card"><h3>🧆 Huevo cocido</h3><p>1 huevo cocido con sal.</p><strong>70 kcal</strong></div>
+        <div class="card"><h3>🍉 Sandía o melón</h3><p>1.5 tazas de fruta fresca.</p><strong>60 kcal</strong></div>
+      </div>
+    </section>
+
+    <section id="estrategias">
+      <div class="section-title">
+        <span></span>
+        <h2>Estrategias personalizadas</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Turno de 18 horas</h3>
+          <ul class="check-list">
+            <li>Preparar comida en batch los domingos.</li>
+            <li>Llevar dos contenedores al turno.</li>
+            <li>Siempre cargar agua y snacks sólidos.</li>
+            <li>Desayunar a las 8:00 am aunque no haya hambre.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Sueño y estrés</h3>
+          <ul class="check-list">
+            <li>Evitar pantallas 30 minutos antes de dormir.</li>
+            <li>No consumir cafeína después de las 2:00 pm.</li>
+            <li>Realizar respiraciones profundas antes de comer.</li>
+            <li>Mantener cena ligera para favorecer el descanso.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Adherencia</h3>
+          <ul class="check-list">
+            <li>Usar recetas de máximo 15 minutos.</li>
+            <li>Tener avena, huevos, frutas, tortillas y atún disponibles.</li>
+            <li>Hacer ejercicio en casa en sesiones de 30 minutos.</li>
+            <li>Revisar avances cada 15 días.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Molestias articulares</h3>
+          <ul class="check-list">
+            <li>Evitar saltos, correr y sentadillas profundas.</li>
+            <li>Preferir ejercicios en silla, colchoneta y bajo impacto.</li>
+            <li>Aplicar frío si hay inflamación posterior al ejercicio.</li>
+            <li>Consultar fisioterapia antes de aumentar intensidad.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="rutina">
+      <div class="section-title">
+        <span></span>
+        <h2>Rutina de entrenamiento en casa</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card routine-card">
+          <h3>Calendario semanas 1-2</h3>
+          <p>Lunes: Día A</p>
+          <p>Miércoles: Día B</p>
+          <p>Viernes: Día A</p>
+          <p>Sábado: Día B</p>
+          <p>Martes, jueves y domingo: descanso.</p>
+        </div>
+
+        <div class="card routine-card">
+          <h3>Equipo necesario</h3>
+          <ul class="check-list">
+            <li>Tapete o colchoneta.</li>
+            <li>2 botellas de agua llenas.</li>
+            <li>Silla resistente.</li>
+            <li>Ropa cómoda.</li>
+          </ul>
+        </div>
+
+        <div class="card routine-card">
+          <h3>Estructura</h3>
+          <p>5 min calentamiento.</p>
+          <p>20 min entrenamiento.</p>
+          <p>5 min estiramiento.</p>
+          <p><strong>Total: 30 minutos.</strong></p>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="card">
+        <h3>🔥 Calentamiento diario</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th><th>Zona</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Marcha en el lugar</td><td>1</td><td>2 minutos</td><td>Cardio suave</td></tr>
+              <tr><td>2</td><td>Círculos de hombros</td><td>1</td><td>10 cada dirección</td><td>Hombros</td></tr>
+              <tr><td>3</td><td>Movimiento lateral de cuello suave</td><td>1</td><td>8 cada lado</td><td>Cuello</td></tr>
+              <tr><td>4</td><td>Rotación de cadera</td><td>1</td><td>10 cada dirección</td><td>Cadera</td></tr>
+              <tr><td>5</td><td>Estiramiento de cuádriceps con apoyo</td><td>1</td><td>15 seg por lado</td><td>Rodilla</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>💪 Día A — Fuerza cuerpo completo</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sentadilla asistida con silla</td><td>3</td><td>10</td><td>60 seg</td></tr>
+                <tr><td>Elevación de talones</td><td>3</td><td>15</td><td>45 seg</td></tr>
+                <tr><td>Lagartija modificada</td><td>3</td><td>8</td><td>60 seg</td></tr>
+                <tr><td>Remo con botella</td><td>3</td><td>12</td><td>60 seg</td></tr>
+                <tr><td>Plancha sobre rodillas</td><td>3</td><td>10-15 seg</td><td>60 seg</td></tr>
+                <tr><td>Elevación lateral de pierna</td><td>3</td><td>12 por lado</td><td>45 seg</td></tr>
+                <tr><td>Puente de glúteos</td><td>3</td><td>12</td><td>60 seg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🌀 Día B — Funcional y core</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Marcha con rodillas altas suave</td><td>3</td><td>30 seg</td><td>30 seg</td></tr>
+                <tr><td>Curl de bíceps con botella</td><td>3</td><td>12</td><td>60 seg</td></tr>
+                <tr><td>Press de hombro sentada</td><td>3</td><td>10</td><td>60 seg</td></tr>
+                <tr><td>Superman acostada</td><td>3</td><td>8</td><td>60 seg</td></tr>
+                <tr><td>Crunch sin jalar cuello</td><td>3</td><td>12</td><td>60 seg</td></tr>
+                <tr><td>Abducción de cadera sentada</td><td>3</td><td>15</td><td>45 seg</td></tr>
+                <tr><td>Sentadilla con silla</td><td>3</td><td>10</td><td>60 seg</td></tr>
+                <tr><td>Gato-vaca</td><td>1</td><td>10 respiraciones</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="card">
+        <h3>📈 Progresión</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong>Sem. 1-2</strong>
+            <div>Adaptación. Realizar las series y repeticiones indicadas, respetando descansos completos.</div>
+          </div>
+          <div class="timeline-item">
+            <strong>Sem. 3-4</strong>
+            <div>Aumentar una serie por ejercicio o reducir descansos a 45 segundos si no hay dolor.</div>
+          </div>
+          <div class="timeline-item">
+            <strong>Mes 2</strong>
+            <div>Agregar peso ligero con mochila o aumentar a 5 días por semana, solo con autorización y sin dolor.</div>
+          </div>
+          <div class="timeline-item">
+            <strong>Pausa</strong>
+            <div>Si aparece dolor, molestia en pecho, mareo o falta de aire inusual, detener la actividad y consultar a un profesional.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compras">
+      <div class="section-title">
+        <span></span>
+        <h2>Lista de compras semanal</h2>
+      </div>
+
+      <div class="shopping-grid">
+        <div class="card">
+          <h3>🥩 Proteínas</h3>
+          <ul class="check-list">
+            <li>Pechuga de pollo — 700 g</li>
+            <li>Atún en agua — 4 latas</li>
+            <li>Huevos — 12 piezas</li>
+            <li>Filete de pescado — 400 g</li>
+            <li>Frijoles negros — 1 kg</li>
+            <li>Lentejas — 500 g</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🥦 Frutas y verduras</h3>
+          <ul class="check-list">
+            <li>Nopales, espinacas y brócoli</li>
+            <li>Chayote, jitomate y calabaza</li>
+            <li>Pepino y zanahoria</li>
+            <li>Plátano, manzana y papaya</li>
+            <li>Guayaba, sandía o melón</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🌾 Básicos</h3>
+          <ul class="check-list">
+            <li>Avena en hojuelas</li>
+            <li>Arroz integral</li>
+            <li>Tortillas de maíz</li>
+            <li>Tostadas horneadas</li>
+            <li>Cacahuates y almendras</li>
+            <li>Aguacate y leche de almendra</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <a href="#inicio" class="floating-summary">↑ Volver al inicio</a>
+
+  <footer>
+    <h2>Plan Nutricional & Rutina Personalizada</h2>
+    <p>
+       No esperes a que todo sea perfecto; empieza ahora y hazlo posible tu puedes Guapa
+    </p>
+    <p> Mayo 2026 </p>
+  </footer>
+
+  <script>
+    function showDay(dayId, button) {
+      const panels = document.querySelectorAll(".day-panel");
+      const buttons = document.querySelectorAll(".tab-btn");
+
+      panels.forEach(panel => panel.classList.remove("active"));
+      buttons.forEach(btn => btn.classList.remove("active"));
+
+      document.getElementById(dayId).classList.add("active");
+      button.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
